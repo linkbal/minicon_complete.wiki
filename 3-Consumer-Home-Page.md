@@ -284,10 +284,4 @@ Then, edit the app/views/events/index.html.erb file, resulting in the following 
 </div>
 ```
 
-
-
-
-
-
-
-
+We are going to come back to the home page later. For now, it should be enough to display the information about the events in our database.
