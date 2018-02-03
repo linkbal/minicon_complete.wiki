@@ -940,11 +940,28 @@ We also have to add a similar line to the app/views/admin/events/_form.html.erb:
 <%= render 'admin/shared/form_errors', entity: event %>
 ```
 
-Now, we should be good to go. Let's try adding a new event with fields blank again.
+Now, we should be good to go. Let's try adding a new event with blank fields again.
 
 Good! Now it is doing proper validation!
 
+### More Validators
 
+Let's finish the data validation section by using a couple more helpers.
 
+Add the following lines to the model:
 
+```
+validates :title, length: { maximum: 80 }, uniqueness: true
+validates :location, length: { maximum: 20 }
+validates :ticket_price, :ticket_quantity, numericality: { only_integer: true, greater_than: 0 }
+```
 
+We are also going to add a validation for the start_at field. Let's say we want to allow only date/time starting from a week from now. We can do this using validates_each:
+
+```
+validates_each :start_at do |record, attr, value|
+  record.errors.add(attr, 'must be at least a week from now') if value < Time.current + 1.week
+end
+```
+
+Let's consider the validation finished for our event model. You can read more about validation at [http://guides.rubyonrails.org/active_record_validations.html](http://guides.rubyonrails.org/active_record_validations.html) to learn more.
