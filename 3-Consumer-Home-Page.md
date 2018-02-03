@@ -120,10 +120,6 @@ Then, let's move the events.scss file from app/assets/stylesheets to app/assets/
   background-color: #C5E2E8;
 }
 
-.categories-card ul {
-  margin-bottom: 160px;
-}
-
 .major-info {
   font-size: 24px;
 }
