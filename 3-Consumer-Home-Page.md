@@ -240,3 +240,58 @@ And replace the content of the app/views/events/index.html.erb file by:
   </sidebar>
 </div>
 ```
+
+Now, let's make the home page to dynamically display the events from the database.
+
+## Dynamic Home Page
+
+First, edit the controller to get the events from the database:
+
+```
+@events = Event.all
+```
+
+Then, edit the app/views/events/index.html.erb file, resulting in the following content:
+
+```
+<div class="row ">
+  <% @events.each do |event| %>
+    <div class="eight columns">
+      <card class="event-card">
+        <h4><%= event.title %></h4>
+        <img src="http://via.placeholder.com/540x300">
+        <div class="row">
+          <div class="six columns">
+            <p class="major-info"><%= event.location %></p>
+            <p class="major-info"><%= event.start_at.strftime('%Y/%m/%d %H:%M') %></p>
+          </div>
+          <div class="six columns">
+            <p class="ticket-price"><%= event.ticket_price %>円</p>
+            <a class="button button-primary">Purchase</a>
+          </div>
+        </div>
+      </card>
+    <% end %>
+  </div>
+  <sidebar class="four columns categories-sb">
+    <card class="categories-card">
+      <h4>Categories</h4>
+      <ul>
+        <li>
+          <a>KONKATSU</a>
+          <a>KOIKATSU</a>
+          <a>GOURMET</a>
+        </li>
+      </ul>
+    </card>
+  </sidebar>
+</div>
+```
+
+
+
+
+
+
+
+
