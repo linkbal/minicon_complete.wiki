@@ -625,8 +625,8 @@ Let's edit the Events controller to add the following method:
 
 ```
 def create
-  event = Event.new(params)
-  event.save
+  @event = Event.new(params)
+  @event.save
 end
 ```
 
@@ -645,8 +645,8 @@ To whitelist the parameters we want to allow in our mass assignment, we will cha
 ```
 def create
   event_params = params.require(:event).permit(:title, :location, :start_at, :ticket_price, :ticket_quantity, :event_category_id)
-  event = Event.new(event_params)
-  event.save
+  @event = Event.new(event_params)
+  @event.save
 end
 ```
 
@@ -665,9 +665,9 @@ As our create method does not specify anything else, Rails tries to find a creat
 ```
 def create
   event_params = params.require(:event).permit(:title, :location, :start_at, :ticket_price, :ticket_quantity, :event_category_id)
-  event = Event.new(event_params)
-  event.save
-  redirect_to admin_event_path(event), notice: 'Event was successfully created.'
+  @event = Event.new(event_params)
+  @event.save
+  redirect_to admin_event_path(@event), notice: 'Event was successfully created.'
 end
 ```
 
@@ -852,3 +852,99 @@ before_action :set_event, only: [:show, :edit, :update, :destroy]
 Now, we are able to execute all management actions in our events.
 
 ## Data Validation
+
+We can now execute all the standard actions in our events, what is nice. But there's still a big problem. Have you tried to create a new event keeping its fields blank? If not, let's try it out! For now, please fill in only the event category field.
+
+Yes, there's problem here. Our application is not validating any of the values filled by the user. It does not make sense to create events without a title, a location and tickets information, does it?
+
+Thankfully, Active Record provides us with many features for data validation. We are going to use what is called Active Record helpers and we apply them to our models. That way, Rails will validate our data every time we try to save or update an entry, before the new or modified data reaches the database.
+
+### Presence
+
+Let's first make sure that we just update our database if the user provides all the information needed. To do that, we are going to use the presence helper. We want to validate all the fields in our event model, so add the following line to the model:
+
+```
+validates :event_category, :title, :location, :start_at, :ticket_price, :ticket_quantity, presence: true
+```
+
+Now, let's try adding a new event the same way we did before.
+
+This time, Rails showed us an error page. This is because, both our controller and view are not ready to handle error messages.
+
+### Check the Results
+
+First, we are going to make changes to our controller. We need to check the result of the save and update methods to show error messages to the user. These methods will like the following after the changes:
+
+```
+def create
+  @event = Event.new(event_params)
+    
+  if @event.save
+    redirect_to admin_event_path(@event), notice: 'Event was successfully created.'
+  else
+    flash.now['alert'] = 'Event could not be created'
+    render :new
+  end
+end
+```
+
+```
+def update
+  if @event.update(event_params)
+    redirect_to admin_event_path(@event), notice: 'Event was successfully updated.'
+  else
+    flash.now[:alert] = 'Event could not be updated'
+    render :edit
+  end
+end
+```
+
+Now, let's try creating the event again.
+
+### View
+
+Nice! This time, the interface informed us that the event could not be created. But we can do better and inform the user what exactly is wrong about the data that is being provided. To do so, we are going to edit our views.
+
+But actually, we already have this in our application. The event categories management form already shows that information and the implementation is almost identical. It seems like a good moment to create another partial.
+
+So, let's create a shared folder at /app/views/admin/. Then, add a file called _form_errors.html.erb with the following content:
+
+```
+<% if entity.errors.any? %>
+  <div id="error-explanation">
+    <div class="message message-alert">
+      The form contains <%= pluralize(entity.errors.count, "error") %>:
+    </div>
+    <ul>
+    <% entity.errors.full_messages.each do |message| %>
+      <li><%= message %></li>
+    <% end %>
+    </ul>
+  </div>
+<% end %>
+```
+
+Then, let's replace this logic from 
+
+/app/views/admin/event_categories/_form.html.erb
+
+and replace with the following line:
+
+```
+<%= render 'admin/shared/form_errors', entity: event_category %>
+```
+
+We also have to add a similar line to the app/views/admin/events/_form.html.erb:
+
+```
+<%= render 'admin/shared/form_errors', entity: event %>
+```
+
+Now, we should be good to go. Let's try adding a new event with fields blank again.
+
+Good! Now it is doing proper validation!
+
+
+
+
+
