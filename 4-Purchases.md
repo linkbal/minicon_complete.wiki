@@ -134,6 +134,96 @@ to:
 
 This should be enough for our users to manage their account and session.
 
+## Purchases
 
+Now, we can proceed to the implementation of purchases in our website. Let's start by creating a model for the purchases.
+
+### Purchase Model
+
+Use the generator to create the new model:
+
+```
+$ rails generate model Purchase user_id:integer event_id:integer status:integer ticket_quantity:integer total_price:integer
+```
+
+Let's edit the migration file (db/migrate/yymmddhhmmss_create_purchases.rb) by changing the line below:
+
+```
+ t.integer :status
+```
+
+to
+
+```
+t.integer :status, default: 0
+```
+
+This sets the default value of the status column to 0. The reason to do this will be clear in the next steps.
+
+Good! Now, we can run the migration to create the table in the database:
+
+```
+$ rails db:migrate
+```
+
+### Associations
+
+Now, we want to create the associations between our models. Add the lines below to each model file:
+
+app/models/purchase.rb
+
+```
+belongs_to :user
+belongs_to :event
+```
+
+app/models/user.rb
+
+```
+has_many :purchases
+```
+
+app/models/event.rb
+
+```
+has_many :purchases
+```
+
+### Controller and Views
+
+Now that our model is ready, let's generate our controller and views with the command below:
+
+```
+rails generate controller Purchases index new
+```
+
+For now, to keep things simple, we are going to add only the index, new and create actions to the controller.
+
+### Stylesheet
+
+Let's copy the purchases.scss file to the consumer sub-folder the same way we did with the events one.
+
+### User authentication
+
+Let's define that the users can only make purchases if they are logged in. If an user tries to purchase a ticket when logged out, he will be redirected to the login page. To do that, we have to edit the app/controllers/purchases_controller.rb to add the following line:
+
+```
+before_action :authenticate_user!
+```
+
+### Routing
+
+Now, we are going to edit the config/routes.rb file. First remove the lines added by the generator:
+
+```
+get 'purchases/index'
+
+get 'purchases/new'
+
+get 'purchases/create'
+```
+
+Then, 
 
 ## Responsive Header Links
+## Behavior When Deleting Events with Purchases
