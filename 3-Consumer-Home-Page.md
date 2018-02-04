@@ -90,6 +90,21 @@ card > h4:not([class]):first-child, card > h4[xx]:first-child {
   display: block;
   margin: 1rem auto;
 }
+
+.message {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 1rem;
+  border-radius: 5px;
+}
+
+.message-notice {
+  background-color: #DEE79A;
+}
+
+.message-alert {
+  background-color: #FFAAAA;
+}
 ```
 
 > The card was got from the BareCSS framework ([http://barecss.com/](http://barecss.com/)).
