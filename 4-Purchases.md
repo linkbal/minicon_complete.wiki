@@ -134,3 +134,6 @@ to:
 
 This should be enough for our users to manage their account and session.
 
+
+
+## Responsive Header Links
