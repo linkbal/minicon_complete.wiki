@@ -971,3 +971,4 @@ Let's consider the validation finished for our event model. You can read more ab
 ## Event Category Selection
 ## Better Date Selection
 ## Behavior When Deleting Event Categories with Events
+## More Content in the Sidebar
