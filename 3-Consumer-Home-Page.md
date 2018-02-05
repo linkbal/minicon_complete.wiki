@@ -266,8 +266,8 @@ Then, edit the app/views/events/index.html.erb file, resulting in the following 
 
 ```
 <div class="row ">
-  <% @events.each do |event| %>
-    <div class="eight columns">
+  <div class="eight columns">
+    <% @events.each do |event| %>
       <card class="event-card">
         <h4><%= event.title %></h4>
         <img src="http://via.placeholder.com/540x300">
