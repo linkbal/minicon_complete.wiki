@@ -155,38 +155,38 @@ by
 
 ```
 <body>
-    <header id="page-header">
-      <div class="container">
-        <div class="row">
-          <div class="twelve columns">
-            <%= link_to root_path do %>
-              <%= image_tag 'minicon_logo_56.png', id: 'minicon-logo' %>
-            <% end %>
-          </div>
-        </div>
-      </div>
-    </header>
+  <header id="page-header">
     <div class="container">
       <div class="row">
         <div class="twelve columns">
-          <% flash.each do |type, message| %>
-            <%= content_tag :div, message, class: "message message-#{type}" %>
+          <%= link_to root_path do %>
+            <%= image_tag 'minicon_logo_56.png', id: 'minicon-logo' %>
           <% end %>
-          <%= yield %>
         </div>
       </div>
     </div>
-  </body>
-  <footer id="page-footer">
-    <div class="container">
-      <div class="row">
-        <div class="twelve columns">
-          <%= image_tag 'minicon_icon_96.png', id: 'minicon-icon' %>
-          Copyright (c) minicon All Rights Reserved.
-        </div>
+  </header>
+  <div class="container">
+    <div class="row">
+      <div class="twelve columns">
+        <% flash.each do |type, message| %>
+          <%= content_tag :div, message, class: "message message-#{type}" %>
+        <% end %>
+        <%= yield %>
       </div>
     </div>
-  </footer>
+  </div>
+</body>
+<footer id="page-footer">
+  <div class="container">
+    <div class="row">
+      <div class="twelve columns">
+        <%= image_tag 'minicon_icon_96.png', id: 'minicon-icon' %>
+        Copyright (c) minicon All Rights Reserved.
+      </div>
+    </div>
+  </div>
+</footer>
 ```
 
 And replace the content of the app/views/events/index.html.erb file by:
