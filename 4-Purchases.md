@@ -96,12 +96,12 @@ And edit app/views/layouts/application.html.erb. Change:
 to:
 
 ```
-<div class="nine columns">
+<div class="eight columns">
   <%= link_to root_path do %>
     <%= image_tag 'minicon_logo_56.png', id: 'minicon-logo' %>
   <% end %>
 </div>
-<div id="header-links" class="three columns">
+<div id="header-links" class="four columns">
   <% if user_signed_in? %>
     <div class="header-link">
       <%= link_to edit_user_registration_path do %>
@@ -252,14 +252,210 @@ end
 
 At last, we are going to edit the views to use the new action. First, let's implement the "PURCHASE" button in the home page to proceed to the screen to create new purchases.
 
+In app/views/events/index.html.erb, replace:
 
+```
+<a class="button button-primary">Purchase</a>
+```
 
+by:
 
+```
+<%= link_to 'Purchase', new_event_purchase_path(event), class: 'button button-primary' %>
+```
 
+And add the following content to app/views/purchases/new.html.erb:
 
+```
+<h3>Purchase Details</h3>
+<p>Please review the details of your purchase before clicking the confirmation button.</p>
+<%= form_with model: @purchase, url: event_purchases_path(@event) do |form| %>
+  <%= form.hidden_field(:event_id, value: @event.id) %>
+  <%= form.hidden_field(:ticket_quantity, value: 1) %>
+  <%= form.hidden_field(:total_price, value: @event.ticket_price) %>
+  <div class="row">
+    <div class="eight columns">
+      <card>
+        <table class="u-full-width">
+          <thead>
+            <tr>
+              <th>Event Title</th>
+              <th>Ticket Price</th>
+              <th>Ticket Quantity</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><%= @event.title %></td>
+              <td><%= @event.ticket_price %>円</td>
+              <td>1</td>
+            </tr>
+          </tbody>
+        </table>
+      </card>
+    </div>
+    <div id="order-confirmation" class="four columns">
+      <card class="order-confirmation-card">
+        <h4>Order Total</h4>
+        <h5><%= @event.ticket_price %>円</h5>
+        <%= form.submit 'Confirm', class: 'button button-primary', data: { confirm: 'Your order will be processed. Are you sure?' } %>
+      </card>
+    </div>
+  </div>
+<% end %>
+```
 
+This should be enough to allow the user to check the details of the purchase, but not to create an entry in the purchases database. We are going to do it next.
+
+### Model
+
+Before, proceeding to the create action implementation, we are going to add a couple of validations to our model and also an enum to hold the possible status a purchase can have by adding the following lines to app/models/purchase.rb:
+
+```
+validates :user, :event, :status, :ticket_quantity, :total_price, presence: true
+validates :ticket_quantity, :total_price, numericality: { only_integer: true, greater_than: 0 }
+  
+enum status: [:complete, :cancelled]
+```
+
+### Create
+
+We now have to edit the controller to implement the create action. Let's use this opportunity to also implement the index action and add some auxiliary private methods. After the changes, the file should look like below:
+
+```
+class PurchasesController < ApplicationController
+  before_action :authenticate_user!
+  before_action :set_event, only: [:new, :create]
+  
+  def index
+    @purchases = current_user.purchases.order(created_at: :desc)
+  end
+
+  def new
+    @purchase = Purchase.new
+  end
+  
+  def create
+    @purchase = Purchase.new(purchase_params)
+    @purchase.user_id = current_user.id
+    
+    if @purchase.save
+      redirect_to purchases_path, notice: 'Your order was successfully placed.'
+    else
+      flash.now[:alert] = 'Error placing your order.'
+      render :new
+    end
+  end
+  
+  private
+  
+    def set_event
+      @event = Event.find(params[:event_id])
+    end
+  
+    def purchase_params
+      params.require(:purchase).permit(:event_id, :ticket_quantity, :total_price)
+    end
+end
+``` 
+
+### Purchases List
+
+After the purchase is created, the user will be redirected to the index page. This page will show a history of purchases made by the user and will have the following content:
+
+```
+<div class="row">
+  <div class="twelve rows">
+    <card class="purchases-card">
+      <h4>Purchases History</h4>
+      <table class="u-full-width">
+        <thead>
+          <tr>
+            <th>Order Date</th>
+            <th>Event Name</th>
+            <th>Event Location</th>
+            <th>Event Start</th>
+            <th>Tickets</th>
+            <th>Order Total</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @purchases.each do |purchase| %>
+            <tr>
+              <td><%= purchase.created_at.strftime('%Y/%m/%d') %></td>
+              <td><%= purchase.event.title %></td>
+              <td><%= purchase.event.location %></td>
+              <td><%= purchase.event.start_at.strftime('%Y/%m/%d %H:%M') %></td>
+              <td><%= purchase.ticket_quantity %></td>
+              <td><%= purchase.total_price %></td>
+              <td><%= purchase.status %></td>
+            </tr>
+          <% end %>
+        </tbody>
+    </card>
+    </table>
+  </div>
+</div>
+```
+
+### Stylesheet
+
+Add the content below to app/assets/stylesheets/consumer/purchases.scss:
+
+```
+.purchases-card {
+  margin-top: 3em;
+}
+
+.purchases-card h4 {
+  background-color: #DEE79A;
+}
+
+.order-confirmation-card h4 {
+  background-color: #DEE79A;
+}
+
+.order-confirmation-card h5 {
+  margin-top: 1rem;
+}
+```
+
+At this point, the user is already able to make purchases at our EC website.
+
+### Header Navigation
+
+Finally, to make the page a bit more user friendly, we are going to add some more navigation links in the header by editing the app/views/layouts/application.html.erb.
+
+Add this header link before every others:
+
+```
+<div class="header-link">
+  <%= link_to root_path do %>
+    <i class="fas fa-home fa-2x header-link-icon"></i>
+    <span class="header-link-text">Home</span>
+  <% end %>
+</div>
+```
+
+And the following header link when the user is logged in, before every others:
+
+```
+<div class="header-link">
+  <%= link_to purchases_path do %>
+    <i class="fas fa-history fa-2x header-link-icon"></i>
+    <span class="header-link-text">Purchases</span>
+  <% end %>
+</div>
+```
+
+Great! Now, it should be better for the user should be able to navigate through our website.
+
+With this change, let's consider the base website complete. Sure, there are a lot improvements that can be made, but we are going to hand this goal to you!
 
 
 
 ## Responsive Header Links
 ## Behavior When Deleting Events with Purchases
+## Ticket Quantity Selection and Total Price Refresh
+## Order Cancellation
