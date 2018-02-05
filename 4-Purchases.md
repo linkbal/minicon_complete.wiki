@@ -69,7 +69,7 @@ Then, add the following lines to app/assets/stylesheets/consumer/main.css:
 }
 
 .header-link a {
-  color: #000000;
+  color: #53758B;
   text-decoration: none;
 }
 
