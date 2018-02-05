@@ -113,7 +113,6 @@ Then, let's move the events.scss file from app/assets/stylesheets to app/assets/
 
 ```
 .event-card, .categories-sb {
-  margin-top: 2em;
   margin-top: 3em;
 }
 
