@@ -194,14 +194,18 @@ has_many :purchases
 Now that our model is ready, let's generate our controller and views with the command below:
 
 ```
-rails generate controller Purchases index new
+rails generate controller Purchases index new create
 ```
 
-For now, to keep things simple, we are going to add only the index, new and create actions to the controller.
+For now, to keep things simple, we are going to implement only the index, new and create actions to the controller.
 
-### Stylesheet
+### Moving the Stylesheet
 
 Let's copy the purchases.scss file to the consumer sub-folder the same way we did with the events one.
+
+### Removing the Not Needed View 
+
+Remove the app/views/purchases/create.html.erb view as it was automatically created by the generator, but we don't need it.
 
 ### User authentication
 
@@ -223,7 +227,39 @@ get 'purchases/new'
 get 'purchases/create'
 ```
 
-Then, 
+Then, add the following lines:
+
+```
+resources :events, only: [:index] do
+  resources :purchases, only: [:new, :create]
+end
+  
+get '/purchases', to: 'purchases#index'
+```
+
+### Controller
+
+Let's implement the new action in app/controllers/purchases_controller.rb as shown below:
+
+```
+def new
+  @event = Event.find(params[:event_id])
+  @purchase = Purchase.new
+end
+```
+
+### View
+
+At last, we are going to edit the views to use the new action. First, let's implement the "PURCHASE" button in the home page to proceed to the screen to create new purchases.
+
+
+
+
+
+
+
+
+
 
 ## Responsive Header Links
 ## Behavior When Deleting Events with Purchases
