@@ -459,3 +459,4 @@ With this change, let's consider the base website complete. Sure, there are a lo
 ## Behavior When Deleting Events with Purchases
 ## Ticket Quantity Selection and Total Price Refresh
 ## Order Cancellation
+## Review Validations - Example: Validate if Ticket is Sold Out
