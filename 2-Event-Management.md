@@ -14,7 +14,7 @@ or
 $ rails g controller Admin/Events index
 ```
 
-We can see that, this time, the 'generate' command created much less files. We will first focus our attention in the controller class and the view folder created with the command above.
+We can see that, this time, the ```generate``` command created much less files. We will first focus our attention in the controller class and the view folder created with the command above.
 
 ## Set Up the Routes
 
