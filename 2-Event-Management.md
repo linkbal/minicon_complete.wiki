@@ -18,7 +18,7 @@ We can see that, this time, the ```generate``` command created much less files. 
 
 ## Set Up the Routes
 
-But before starting the server to see the results, let's edit the config/routes.rb file as the generator does the wrong thing and adds a new namespace entry to the file:
+But before starting the server to see the results, let's edit the ```config/routes.rb``` file as the generator does the wrong thing and adds a new ```namespace``` entry to the file:
 
 ```
 namespace :admin do
@@ -32,15 +32,17 @@ Remove the namespace nesting and transfer the line
 get 'events/index'
 ```
 
-inside the existing namespace.
+inside the existing ```namespace```.
 
 Start the server and access the URL below to see the results:
 
+```
 /admin/events/index
+```
 
 Take a look at the view file indicated in the rendered page.
 
-Now, let's make the URL /events point to the index action. To do this, make that line look like the following:
+Now, let's make the URL ```/events``` point to the ```index``` action. To do this, make that line look like the following:
 
 ```
 get '/events', to: 'events#index'
@@ -48,7 +50,7 @@ get '/events', to: 'events#index'
 
 ## Resourceful Route
 
-In the test above, we added an entry in the routes.rb file to handle GET requests against the /events URL. We are going to keep creating actions in the Events controllers to do things like creating new events or updating existing ones. As we progress, we could write a new entry for each action we implement in the Events controller, but such actions are so common and frequently implemented that we have a way to declare all routes at once.
+In the test above, we added an entry in the ```routes.rb``` file to handle ```GET``` requests against the ```/events``` URL. We are going to keep creating actions in the Events controllers to do things like creating new events or updating existing ones. As we progress, we could write a new entry for each action we implement in the Events controller, but such actions are so common and frequently implemented that we have a way to declare all routes at once.
 
 It is done through a resourceful route and we have already seen it when creating the Event Categories pages. So, adding the line below
 
@@ -76,7 +78,7 @@ As we are going to implement all those actions, let's use the resourceful route.
 
 Before start working with our Event model, let's first do some preparations.
 
-First, we are going to change the default timezone of our application. To do that, add the following line to the file config/application.rb:
+First, we are going to change the default timezone of our application. To do that, add the following line to the file ```config/application.rb```:
 
 ```
 config.time_zone = 'Tokyo'
@@ -107,21 +109,21 @@ We are already using a relational database in our project. On a production envir
 
 Typically, a relational database requires a server to be running, but SQLite doesn't. It is a simple database engine that stores data in files, comes preloaded with Rails and doesn't require any configuration.
 
-We already have an event_categories table in our database and we are now going to create a new table called events. We could execute this step by writing SQL code, but we don't need to do it with Rails. Let's create our Event model and, next, its corresponding table in the database.
+We already have an ```event_categories``` table in our database and we are now going to create a new table called ```events```. We could execute this step by writing SQL code, but we don't need to do it with Rails. Let's create our Event model and, next, its corresponding table in the database.
 
 ```
 $ rails generate model Event title:string location:string start_at:datetime ticket_price:integer ticket_quantity:integer event_category_id:integer
 ```
 
-At this point, Rails still didn't create an events table for us, but it created a migration file. Please, take a look into the contents of the folder db/migrate. The file created at this folder contains the specification of the new table we are about to create. We won't do it now, but we could also edit its contents before applying the migration.
+At this point, Rails still didn't create an ```events``` table for us, but it created a migration file. Please, take a look into the contents of the folder ```db/migrate```. The file created at this folder contains the specification of the new table we are about to create. We won't do it now, but we could also edit its contents before applying the migration.
 
-Rails also created a model file: app/models/event.rb. It has very little content in it, but because of inheritance, it already knows how to interact with the database to manipulate Events' data. Now, let's execute the migration to effectively create the events table.
+Rails also created a model file: ```app/models/event.rb```. It has very little content in it, but because of inheritance, it already knows how to interact with the database to manipulate Events' data. Now, let's execute the migration to effectively create the events table.
 
 ```
 $ rails db:migrate
 ```
 
-If there were no errors, our events table should be created in the database. How can we know?
+If there were no errors, our ```events``` table should be created in the database. How can we know?
 
 ## Associations
 
@@ -129,13 +131,13 @@ At this point, we have event categories and events. They are related to each oth
 
 In Rails, we can specify associations in our model classes. And it provides a very simple and natural way to access the data of associated entities.
 
-Add the line below to the app/models/event_category.rb:
+Add the line below to the ```app/models/event_category.rb```:
 
 ```
   has_many :events
 ```
 
-And the following line to the app/models/event.rb:
+And the following line to the ```app/models/event.rb```:
 
 ```
 belongs_to :event_category
@@ -155,7 +157,7 @@ Good, we now have some events in the database and can proceed to the next step. 
 
 Now, we are going to create an index page to view the events in our database. The page will have the same format as the Event Categories page we created previously with scaffolding.
 
-Let's copy the code below to the file app/views/events/index.html.erb. It is a static HTML page that we are going to turn into a dynamic page.
+Let's copy the code below to the file ```app/views/events/index.html.erb```. It is a static HTML page that we are going to turn into a dynamic page.
 
 ```
 <h1>Events</h1>
@@ -215,7 +217,7 @@ Let's copy the code below to the file app/views/events/index.html.erb. It is a s
 
 ### Steps
 
-We first need to provide the view with the data it needs and it needs a list with all the events we have in our database. How do we do that? We should be able to do it by now by using instance variables. To do that, edit the index method in the Events controller. Add the following line:
+We first need to provide the view with the data it needs and it needs a list with the events we have in our database. How do we do that? We should be able to do it by now by using instance variables. To do that, edit the ```index``` method in the Events controller. Add the following line:
 
 ```
 @events = Event.all
@@ -229,7 +231,7 @@ Now, let's just add a loop to iterate through all the events:
 <% end %>
 ```
 
-And start getting the values for the event variable.
+And start getting the values for the ```event``` variable.
 
 **Tip:** we can format the date attribute to make it easier to read:
 
