@@ -20,7 +20,8 @@ Remove the line added by the generator and set the new action as the root:
 
 First, copy the images below to the folder app/assets/images:
 
-
+https://goo.gl/7TEUUo
+https://goo.gl/gSY73U
 
 Next, we are going to update some stylesheets.
 
