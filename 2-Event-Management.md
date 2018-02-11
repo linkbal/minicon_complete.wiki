@@ -281,7 +281,7 @@ event.start_at.strftime('%Y/%m/%d %H:%M')
 
 ## Layout
 
-The data is displayed correctly, but clearly, the layout looks wrong. We can fix it by specifying the correct layout for the events pages. We can do it by editing the Events controller (app/controllers/admin/events_controller.rb). Add the following line to it:
+The data is displayed correctly, but clearly, the layout looks wrong. We can fix it by specifying the correct layout for the events pages. We can do it by editing the Events controller ```app/controllers/admin/events_controller.rb```. Add the following line to it:
 
 ```
 layout 'admin'
@@ -299,7 +299,7 @@ def show
 end
 ```
 
-The params variable contains the attributes passed as parameters in the request.
+The ```params``` variable contains the attributes passed as parameters in the request.
 
 Next, we should create a new view:
 
@@ -339,7 +339,7 @@ Let's start with the following static page:
 </p>
 ```
 
-We just have to replace the static values by the attributes in the @event instance variable we assigned in the controller.
+We just have to replace the static values by the attributes in the ```@event``` instance variable we assigned in the controller.
 
 ### Result
 
@@ -388,7 +388,7 @@ def new
 end
 ```
 
-Then, we are going to create the view app/views/admin/events/new.html.erb and start with the following content:
+Then, we are going to create the view ```app/views/admin/events/new.html.erb``` and start with the following content:
 
 ```
 <h1>New Event</h1>
@@ -434,7 +434,7 @@ Then, we are going to create the view app/views/admin/events/new.html.erb and st
 
 ### Steps
 
-First, we are going to use the a Rails form helper to create the form by replacing the <form> tag with:
+First, we are going to use a Rails form helper to create the form by replacing the ```<form>``` tag with:
 
 ```
 <%= form_with(model: [:admin, @event], local: true) do |form| %>
@@ -511,7 +511,7 @@ At this point, we should be able to check our New Event page, but we are still u
 
 ## Create!
 
-To create new events, we have to implement the create action in our controller. One thing to remember is that, according to our routes, the create action dispatches a request to the same path as the index action, but instead of using the GET method, the POST method is used. Also, typically the create action does not require the creation of a create view (although we could).
+To create new events, we have to implement the ```create``` action in our controller. One thing to remember is that, according to our routes, the ```create``` action dispatches a request to the same path as the ```index``` action, but instead of using the ```GET``` method, the ```POST``` method is used. Also, typically the ```create``` action does not require the creation of a ```create``` view (although we could).
 
 Let's edit the Events controller to add the following method:
 
@@ -524,15 +524,17 @@ end
 
 If we try to submit our new event, we should be able to create a new event! Ooops! Something went wrong and you should see the following error:
 
+```
 ActiveModel::ForbiddenAttributesError in Admin::EventsController#create
+```
 
-In the error page, we can see the parameters that the create action received. We are trying to create a new event passing this parameters to the new event instantiation. This process is called "mass assignment" and Rails does not accept mass assignments until the parameters are whitelisted. We should not trust parameters from the Internet and Rails forces us to decide what parameters can be used in our controller or not. This control mechanism is called "Strong Parameters".
+In the error page, we can see the parameters that the ```create``` action received. We are trying to create a new event passing this parameters to the new event instantiation. This process is called "mass assignment" and Rails does not accept mass assignments until the parameters are whitelisted. We should not trust parameters from the Internet and Rails forces us to decide what parameters can be used in our controller or not. This control mechanism is called "Strong Parameters".
 
-**Note:** it is interesting to see how Rails automatically created the :event hash in the parameters by using the ids we specified in our new.html.erb, such as id: :event_event_category_id
+**Note:** it is interesting to see how Rails automatically created the ```:event``` hash in the parameters by using the ids we specified in our ```new.html.erb```, such as id: :event_event_category_id
 
 ### Strong Parameters
 
-To whitelist the parameters we want to allow in our mass assignment, we will change the create method to look like below:
+To whitelist the parameters we want to allow in our mass assignment, we will change the ```create``` method to look like below:
 
 ```
 def create
@@ -546,13 +548,15 @@ This should be enough for new events to be created. Go back in the browser and p
 
 ### redirect_to
 
-Nothing happens, but if we go to /admin/events, we should see new events created. What happened?
+Nothing happens, but if we go to ```/admin/events```, we should see new events created. What happened?
 
 If we take a look at the console, we should see the following message:
 
+```
 No template found for Admin::EventsController#create, rendering head :no_content
+```
 
-As our create method does not specify anything else, Rails tries to find a create view (create.html.erb), but it fails as it does not exist. As create actions typically don't require corresponding views, let's modify the create method to give feedback to the user:
+As our ```create``` method does not specify anything else, Rails tries to find a ```create``` view ```create.html.erb```, but it fails as it does not exist. As ```create``` actions typically don't require corresponding views, let's modify the ```create``` method to give feedback to the user:
 
 ```
 def create
@@ -563,7 +567,7 @@ def create
 end
 ```
 
-Nice! We are now being redirected to the event details page and a nice message tells us that everything went fine. To display this message, we just had to pass the parameter "notice" and specify the message we want to show. It works because the Admin layout is already prepared for such task.
+Nice! We are now being redirected to the event details page and a nice message tells us that everything went fine. To display this message, we just had to pass the parameter ```notice``` and specify the message we want to show. It works because the Admin layout is already prepared for such task.
 
 The line
 
@@ -578,13 +582,13 @@ flash[:notice] = 'Event was successfully created.'
 redirect_to admin_event_path(event)
 ```
 
-As, notice and alert keys are a common idiom, convenience accessors are available:
+As, ```notice``` and ```alert``` keys are a common idiom, convenience accessors are available:
 
 ```
 flash.notice = 'Event was successfully created.'
 ```
 
-Anything we place in the flash hash will be exposed to the very next action and then cleared out.
+Anything we place in the ```flash``` hash will be exposed to the very next action and then cleared out.
 
 ## Edit page
 
@@ -596,7 +600,7 @@ def edit
 end
 ```
 
-This should do for the edit action, but we are repeating the same code as the show action.
+This should do for the ```edit``` action, but we are repeating the same code as the show action.
 
 We can improve this situation by adding the following code to the end of the file:
 
@@ -613,7 +617,7 @@ Now, we can declare that this new method will be run before some actions. Add th
 before_action :set_event, only: [:show, :edit]
 ```
 
-Lastly, we can remove the following line from the show and edit methods:
+Lastly, we can remove the following line from the ```show``` and ```edit``` methods:
 
 ```
 @event = Event.find(params[:id])
@@ -621,11 +625,11 @@ Lastly, we can remove the following line from the show and edit methods:
 
 ### View
 
-Now we are going to create the view file for the edit action: app/views/admin/events/edit.html.erb
+Now we are going to create the view file for the edit action: ```app/views/admin/events/edit.html.erb```
 
-In this view, we are going to have a form the same way we have in the new action. How do these forms differ? They don't, they are exactly the same. So, to avoid repetition, we are going to use partial templates.
+In this view, we are going to have a form the same way we have in the ```new``` action. How do these forms differ? They don't, they are exactly the same. So, to avoid repetition, we are going to use partial templates.
 
-Partial templates or partials allow us to write view code once and include it wherever it is needed. Let's create a partial for the form to create/edit events. To do that create the file app/views/admin/events/_form.html.erb. That's it, the convention is to prepend the filename with a underscore (_). Transfer the form from new.html.erb to this new file. We also need to change the instance variable @event to simply event. The resulting file will look like below:
+Partial templates or partials allow us to write view code once and include it wherever it is needed. Let's create a partial for the form to create/edit events. To do that, create the file ```app/views/admin/events/_form.html.erb```. That's it, the convention is to prepend the filename with a underscore (_). Transfer the form from ```new.html.erb``` to this new file. We also need to change the instance variable ```@event``` to simply ```event```. The resulting file will look like below:
 
 ```
 <%= form_with(model: [:admin, event], local: true) do |form| %>
@@ -667,13 +671,13 @@ Partial templates or partials allow us to write view code once and include it wh
 <% end %>
 ```
 
-Now, we are going to include this form to new.html.erb by adding the following line:
+Now, we are going to include this form to ```new.html.erb``` by adding the following line:
 
 ```
 <%= render 'form', event: @event %>
 ```
 
-We can include the form in the edit view the same way. After doing this and adding some navigation links, the file will look like below:
+We can include the form in the ```edit``` view the same way. After doing this and adding some navigation links, the file will look like below:
 
 ```
 <h1>Event</h1>
@@ -688,7 +692,7 @@ It should be enough to allow the edit page to display correctly. But, we are sti
 
 ## Update!
 
-Now, we are going to implement the update action. For the update process, we also need to run the set_event method. So, let's add the action to the before_action line:
+Now, we are going to implement the ```update``` action. For the update process, we also need to run the ```set_event``` method. So, let's add the action to the ```before_action``` line:
 
 ```
 before_action :set_event, only: [:show, :edit, :update]
@@ -710,7 +714,7 @@ But we have some repeated code again in the line:
 event_params = params.require(:event).permit(:title, :location, :start_at, :ticket_price, :ticket_quantity, :event_category_id)
 ```
 
-To improve this, we are going to create the following method below the set_event:
+To improve this, we are going to create the following method below the ```set_event```:
 
 ```
 def event_params
@@ -718,7 +722,7 @@ def event_params
 end
 ```
 
-With this change, we can now remove the line below from the create and edit actions:
+With this change, we can now remove the line below from the ```create``` and ```edit``` actions:
 
 ```
 event_params = params.require(:event).permit(:title, :location, :start_at, :ticket_price, :ticket_quantity, :event_category_id)
@@ -728,7 +732,7 @@ At this point, we are just missing a way to delete events.
 
 ## Destroy!
 
-The only action left is the destroy action. We don't need a view for that action too. So, let's just add the following method to the controller:
+The only action left is the ```destroy``` action. We don't need a view for that action too. So, let's just add the following method to the controller:
 
 def destroy
   @event.destroy
@@ -745,15 +749,15 @@ Now, we are able to execute all management actions in our events.
 
 ## Data Validation
 
-We can now execute all the standard actions in our events, what is nice. But there's still a big problem. Have you tried to create a new event keeping its fields blank? If not, let's try it out! For now, please fill in only the event category field.
+We can now execute all the standard actions in our events, what is nice. But there's still a big problem. Have you tried to create a new event keeping its fields blank? If not, let's try it out! For now, please fill in only the "Event Category" field.
 
-Yes, there's problem here. Our application is not validating any of the values filled by the user. It does not make sense to create events without a title, a location and tickets information, does it?
+Yes, there's a problem here. Our application is not validating any of the values filled by the user. It does not make sense to create events without a title, a location and tickets information, does it?
 
 Thankfully, Active Record provides us with many features for data validation. We are going to use what is called Active Record helpers and we apply them to our models. That way, Rails will validate our data every time we try to save or update an entry, before the new or modified data reaches the database.
 
 ### Presence
 
-Let's first make sure that we just update our database if the user provides all the information needed. To do that, we are going to use the presence helper. We want to validate all the fields in our event model, so add the following line to the model:
+Let's first make sure that we just update our database if the user provides all the information needed. To do that, we are going to use the ```presence``` helper. We want to validate all the fields in our event model, so add the following line to the model:
 
 ```
 validates :event_category, :title, :location, :start_at, :ticket_price, :ticket_quantity, presence: true
@@ -765,7 +769,7 @@ This time, Rails showed us an error page. This is because, both our controller a
 
 ### Check the Results
 
-First, we are going to make changes to our controller. We need to check the result of the save and update methods to show error messages to the user. These methods will like the following after the changes:
+First, we are going to make changes to our controller. We need to check the result of the ```save``` and ```update``` methods to show error messages to the user. These methods will like the following after the changes:
 
 ```
 def create
@@ -799,7 +803,7 @@ Nice! This time, the interface informed us that the event could not be created. 
 
 But actually, we already have this in our application. The event categories management form already shows that information and the implementation is almost identical. It seems like a good moment to create another partial.
 
-So, let's create a shared folder at /app/views/admin/. Then, add a file called _form_errors.html.erb with the following content:
+So, let's create a shared folder at ```/app/views/admin/```. Then, add a file called ```_form_errors.html.erb``` with the following content:
 
 ```
 <% if entity.errors.any? %>
@@ -826,7 +830,7 @@ and replace with the following line:
 <%= render 'admin/shared/form_errors', entity: event_category %>
 ```
 
-We also have to add a similar line to the app/views/admin/events/_form.html.erb:
+We also have to add a similar line to the ```app/views/admin/events/_form.html.erb```:
 
 ```
 <%= render 'admin/shared/form_errors', entity: event %>
@@ -848,7 +852,7 @@ validates :location, length: { maximum: 20 }
 validates :ticket_price, :ticket_quantity, numericality: { only_integer: true, greater_than: 0 }
 ```
 
-We are also going to add a validation for the start_at field. Let's say we want to allow only date/time starting from a week from now. We can do this using validates_each:
+We are also going to add a validation for the ```start_at``` field. Let's say we want to allow only date/time starting from a week from now. We can do this using ```validates_each```:
 
 ```
 validates_each :start_at do |record, attr, value|
@@ -856,7 +860,7 @@ validates_each :start_at do |record, attr, value|
 end
 ```
 
-Let's consider the validation finished for our event model. You can read more about validation at [http://guides.rubyonrails.org/active_record_validations.html](http://guides.rubyonrails.org/active_record_validations.html) to learn more.
+Let's consider the validation finished for our Event model. You can read more about data validation at [http://guides.rubyonrails.org/active_record_validations.html](http://guides.rubyonrails.org/active_record_validations.html) to learn more.
 
 
 
