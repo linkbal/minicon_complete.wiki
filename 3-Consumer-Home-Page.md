@@ -2,15 +2,15 @@ In the previous section, we worked on an admin interface to manage event categor
 
 ## Events Controller
 
-Let's first generate the controller for our public home page with an index action:
+Let's first generate the controller for our public home page with an ```index``` action:
 
 ```
 $ rails generate controller Events index
 ```
 
-Edit the routes file config/routes.rb:
+Edit the routes file ```config/routes.rb```:
 
-Remove the line added by the generator and set the new action as the root:
+Remove the line added by the generator and set the ```new``` action as the root:
 
 ```
   root 'events#index'
@@ -18,7 +18,7 @@ Remove the line added by the generator and set the new action as the root:
 
 ## Preparation
 
-First, copy the images below to the folder app/assets/images:
+First, copy the images below to the folder ```app/assets/images```:
 
 * https://goo.gl/7TEUUo
 * https://goo.gl/gSY73U
@@ -110,7 +110,7 @@ card > h4:not([class]):first-child, card > h4[xx]:first-child {
 
 > The card was got from the BareCSS framework ([http://barecss.com/](http://barecss.com/)).
 
-Then, let's move the events.scss file from app/assets/stylesheets to app/assets/stylesheets/consumer, then add the following content:
+Then, let's move the ```events.scss``` file from ```app/assets/stylesheets``` to ```app/assets/stylesheets/consumer```, then add the following content:
 
 ```
 .event-card, .categories-sb {
@@ -144,7 +144,7 @@ Then, let's move the events.scss file from app/assets/stylesheets to app/assets/
 }
 ```
 
-Now, replace the content of the app/views/layouts/application.html.erb:
+Now, replace the content of the ```app/views/layouts/application.html.erb```:
 
 ```
 <body>
@@ -190,7 +190,7 @@ by
 </footer>
 ```
 
-And replace the content of the app/views/events/index.html.erb file by:
+And replace the content of the ```app/views/events/index.html.erb``` file by:
 
 ```
 <div class="row ">
