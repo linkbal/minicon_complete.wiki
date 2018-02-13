@@ -10,7 +10,7 @@ $ rails generate controller Events index
 
 Edit the routes file ```config/routes.rb```:
 
-Remove the line added by the generator and set the ```new``` action as the root:
+Remove the line added by the generator and set the new action as the root:
 
 ```
   root 'events#index'
