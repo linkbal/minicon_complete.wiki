@@ -1,6 +1,6 @@
 Now that we created the consumer home page to display the events in our database, we are going to implement the possibility to purchase tickets for the events.
 
-But, as it does not make sense to not link purchases with users, we are going to add user authentication to our application.
+But, as it does not make sense to not link purchases with users, we are going to add a User model to our application by implementing user authentication.
 
 ## User Authentication
 
@@ -24,7 +24,7 @@ $ rails generate devise:install
 
 Some instructions will be shown in the output. We don't need to execute those because we have already done most of them. We won't do the ```default_url_options``` setup either because it is meant for adding links to email templates and we are not going to do it today.
 
-Now, are going to a User model and configure it with the default Devise modules:
+Now, are going to add a User model and configure it with the default Devise modules:
 
 $ rails generate devise User
 
