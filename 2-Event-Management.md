@@ -586,7 +586,7 @@ At this point, we should be able to check our New Event page, but we are still u
 
 ## Create!
 
-To create new events, we have to implement the ```create``` action in our controller. One thing to remember is that, according to our routes, the ```create``` action dispatches a request to the same path as the ```index``` action, but instead of using the ```GET``` method, the ```POST``` method is used. Also, typically the ```create``` action does not require the creation of a ```create``` view (although we could).
+To create new events, we have to implement the ```create``` action in our controller. One thing to remember is that, according to our routes, the ```create``` action dispatches a request to the same path as the ```index``` action, but instead of using the ```GET``` method, the ```POST``` method is used. Also, the ```create``` action typically does not require the creation of a ```create``` view (although we could).
 
 Let's edit the Events controller to add the following method:
 
@@ -597,13 +597,13 @@ def create
 end
 ```
 
-If we try to submit our new event, we should be able to create a new event! Ooops! Something went wrong and you should see the following error:
+If we try to submit our new event, we should be able to create a new event!... Ooops! Something went wrong and you should see the following error:
 
 ```
 ActiveModel::ForbiddenAttributesError in Admin::EventsController#create
 ```
 
-In the error page, we can see the parameters that the ```create``` action received. We are trying to create a new event passing this parameters to the new event instantiation. This process is called "mass assignment" and Rails does not accept mass assignments until the parameters are whitelisted. We should not trust parameters from the Internet and Rails forces us to decide what parameters can be used in our controller or not. This control mechanism is called "Strong Parameters".
+In the error page, we can see the parameters that the ```create``` action received. We are trying to create a new event passing these parameters to the new event instantiation. This process is called "mass assignment" and Rails does not accept mass assignments until the parameters are whitelisted. We should not trust parameters from the Internet and Rails forces us to decide what parameters can be used in our controller or not. This control mechanism is called "Strong Parameters".
 
 **Note:** it is interesting to see how Rails automatically created the ```:event``` hash in the parameters by using the ids we specified in our ```new.html.erb```, such as id: :event_event_category_id
 
@@ -623,7 +623,7 @@ This should be enough for new events to be created. Go back in the browser and p
 
 ### redirect_to
 
-Nothing happens, but if we go to ```/admin/events```, we should see new events created. What happened?
+Nothing happens, but if we go to ```/admin/events```, we should see the new event created. What happened?
 
 If we take a look at the console, we should see the following message:
 
