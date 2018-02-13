@@ -538,7 +538,8 @@ At last, let's add the submit button:
 
 ### Result
 
-```<h1>New Event</h1>
+```
+<h1>New Event</h1>
 
 <%= form_with(model: [:admin, @event], local: true) do |form| %>
   
