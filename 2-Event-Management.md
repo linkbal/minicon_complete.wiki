@@ -254,7 +254,7 @@ Let's copy the code below to the file ```app/views/events/index.html.erb```. It 
       <td>konkatsu</td>
       <td>Nice Konkatsu Event</td>
       <td>銀座</td>
-      <td>2018/02/25(日) 20:00</td>
+      <td>2018/02/25 20:00</td>
       <td>5,000円</td>
       <td>50</td>
       <td><a>Show</a></td>
@@ -265,7 +265,7 @@ Let's copy the code below to the file ```app/views/events/index.html.erb```. It 
       <td>koikatsu</td>
       <td>Fun Koikatsu Event</td>
       <td>池袋</td>
-      <td>2018/02/25(日) 18:00</td>
+      <td>2018/02/25 18:00</td>
       <td>4,000円</td>
       <td>20</td>
       <td><a>Show</a></td>
@@ -276,7 +276,7 @@ Let's copy the code below to the file ```app/views/events/index.html.erb```. It 
       <td>gourmet</td>
       <td>Gourmet Themed Event</td>
       <td>上野</td>
-      <td>2018/02/25(日) 12:00</td>
+      <td>2018/02/25 12:00</td>
       <td>6,000円</td>
       <td>3</td>
       <td><a>Show</a></td>
@@ -291,7 +291,7 @@ Let's copy the code below to the file ```app/views/events/index.html.erb```. It 
 
 ### Steps
 
-We first need to provide the view with the data it needs and it needs a list with the events we have in our database. How do we do that? We should be able to do it by now by using instance variables. To do that, edit the ```index``` method in the Events controller. Add the following line:
+We first need to provide the view with the data it needs and it needs a list with the events we have in our database. How do we do that? We are able to do it by using instance variables. To do that, edit the ```index``` method in the Events controller. Add the following line:
 
 ```
 @events = Event.all
