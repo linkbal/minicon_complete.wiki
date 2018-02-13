@@ -393,8 +393,8 @@ After the purchase is created, the user will be redirected to the index page. Th
             </tr>
           <% end %>
         </tbody>
+      </table>
     </card>
-    </table>
   </div>
 </div>
 ```
