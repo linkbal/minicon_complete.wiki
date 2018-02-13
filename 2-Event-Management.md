@@ -45,7 +45,7 @@ Take a look at the view file indicated in the rendered page.
 Now, let's make the URL ```/events``` point to the ```index``` action. To do this, make that line look like the following:
 
 ```
-get '/events', to: 'events#index'
+get 'events', to: 'events#index'
 ```
 
 ## Resourceful Route
