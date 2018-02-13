@@ -74,11 +74,11 @@ As we are going to implement all those actions, let's use the resourceful route.
 
 ## Event Model
 
-### Some Preparation - TimeZone
+### Preparation - TimeZone
 
-Before start working with our Event model, let's first do some preparations.
+Before start working with our Event model, let's first do one preparation.
 
-First, we are going to change the default timezone of our application. To do that, add the following line to the file ```config/application.rb```:
+We are going to change the default timezone of our application. To do that, add the following line to the file ```config/application.rb```:
 
 ```
 config.time_zone = 'Tokyo'
