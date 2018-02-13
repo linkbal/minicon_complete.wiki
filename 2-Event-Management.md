@@ -647,14 +647,14 @@ Nice! We are now being redirected to the event details page and a nice message t
 The line
 
 ```
-redirect_to admin_event_path(event), notice: 'Event was successfully created.'
+redirect_to admin_event_path(@event), notice: 'Event was successfully created.'
 ```
 
 could be rewritten as
 
 ```
 flash[:notice] = 'Event was successfully created.'
-redirect_to admin_event_path(event)
+redirect_to admin_event_path(@event)
 ```
 
 As, ```notice``` and ```alert``` keys are a common idiom, convenience accessors are available:
@@ -704,7 +704,7 @@ Now we are going to create the view file for the edit action: ```app/views/admin
 
 In this view, we are going to have a form the same way we have in the ```new``` action. How do these forms differ? They don't, they are exactly the same. So, to avoid repetition, we are going to use partial templates.
 
-Partial templates or partials allow us to write view code once and include it wherever it is needed. Let's create a partial for the form to create/edit events. To do that, create the file ```app/views/admin/events/_form.html.erb```. That's it, the convention is to prepend the filename with a underscore (_). Transfer the form from ```new.html.erb``` to this new file. We also need to change the instance variable ```@event``` to simply ```event```. The resulting file will look like below:
+Partial templates or "partials" allow us to write view code once and include it wherever it is needed. Let's create a partial for the form to create/edit events. To do that, create the file ```app/views/admin/events/_form.html.erb```. That's it, the convention is to prepend the filename with a underscore (_). Transfer the form from ```new.html.erb``` to this new file. We also need to change the instance variable ```@event``` to simply ```event```. The resulting file will look like below:
 
 ```
 <%= form_with(model: [:admin, event], local: true) do |form| %>
@@ -828,11 +828,11 @@ We can now execute all the standard actions in our events, what is nice. But the
 
 Yes, there's a problem here. Our application is not validating any of the values filled by the user. It does not make sense to create events without a title, a location and tickets information, does it?
 
-Thankfully, Active Record provides us with many features for data validation. We are going to use what is called Active Record helpers and we apply them to our models. That way, Rails will validate our data every time we try to save or update an entry, before the new or modified data reaches the database.
+Thankfully, Active Record provides us with many features for data validation. We are going to use what is called Active Record helpers and apply them to our models. That way, Rails will validate our data every time we try to save or update an entry, before the new or modified data reaches the database.
 
 ### Presence
 
-Let's first make sure that we just update our database if the user provides all the information needed. To do that, we are going to use the ```presence``` helper. We want to validate all the fields in our event model, so add the following line to the model:
+Let's first make sure that we just update our database if the user provides all the information needed. To do that, we are going to use the ```presence``` helper. We want to validate all the fields in our Event model, so add the following line to the model:
 
 ```
 validates :event_category, :title, :location, :start_at, :ticket_price, :ticket_quantity, presence: true
@@ -844,7 +844,7 @@ This time, Rails showed us an error page. This is because, both our controller a
 
 ### Check the Results
 
-First, we are going to make changes to our controller. We need to check the result of the ```save``` and ```update``` methods to show error messages to the user. These methods will like the following after the changes:
+First, we are going to make changes to our controller. We need to check the result of the ```save``` and ```update``` methods to show error messages to the user. These methods will look like the following after the changes:
 
 ```
 def create
