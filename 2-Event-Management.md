@@ -171,7 +171,7 @@ It should return something like below:
 
 Obviously, it returned an empty list as we've just created the events database and have no entries in it. We are going to create a page to add new events to our database. But for now, let's play with the console a little bit.
 
-First, let's create new events in the console using Active Record. Let's type the line below in the console:
+First, let's create new events in the console using Active Record by typing the line below in the console:
 
 ```
 > Event.create(event_category_id: 1, title: 'Nice Konkatsu Event', location: '銀座', start_at: Time.current + 30.days, ticket_price: 5000, ticket_quantity: 50)
@@ -191,7 +191,7 @@ Let's try again. Type:
 > Event.all
 ```
 
-Great! The events we created are appearing. Good! We can now exit the console by typing:
+Great! The events we created are appearing. We can now exit the console by typing:
 
 ```
 > exit
