@@ -449,7 +449,7 @@ And the following header link when the user is logged in, before every others:
 </div>
 ```
 
-Great! Now, it should be better for the user should be able to navigate through our website.
+Great! Now, it should be better for the user to navigate through our website.
 
 With this change, let's consider the base website complete. Sure, there are a lot improvements that can be made, but we are going to hand this goal to you!
 
