@@ -274,9 +274,18 @@ by:
 And add the following content to ```app/views/purchases/new.html.erb```:
 
 ```
+<% if @purchase.errors.any? %>
+  <div id="error-explanation">
+    <ul>
+    <% @purchase.errors.full_messages.each do |message| %>
+      <li><%= message %></li>
+    <% end %>
+    </ul>
+  </div>
+<% end %>
 <h3>Purchase Details</h3>
 <p>Please review the details of your purchase before clicking the confirmation button.</p>
-<%= form_with model: @purchase, url: event_purchases_path(@event) do |form| %>
+<%= form_with(model: @purchase, url: event_purchases_path(@event), local: true) do |form| %>
   <%= form.hidden_field(:event_id, value: @event.id) %>
   <%= form.hidden_field(:ticket_quantity, value: 1) %>
   <%= form.hidden_field(:total_price, value: @event.ticket_price) %>
@@ -319,10 +328,16 @@ This should be enough to allow the user to check the details of the purchase, bu
 Before, proceeding to the ```creat```e action implementation, we are going to add a couple of validations to our model and also an ```enum``` to hold the possible ```status``` a purchase can have by adding the following lines to ```app/models/purchase.rb```:
 
 ```
+enum status: [:complete, :cancelled]
+
 validates :user, :event, :status, :ticket_quantity, :total_price, presence: true
 validates :ticket_quantity, :total_price, numericality: { only_integer: true, greater_than: 0 }
-  
-enum status: [:complete, :cancelled]
+validate :ticket_quantity_enough
+
+def ticket_quantity_enough
+  active_purchases = Purchase.complete.joins(:event).where(events: { id: event.id })
+  errors.add(:base, 'This event is sold out.') if active_purchases.count + ticket_quantity > event.ticket_quantity
+end
 ```
 
 ### Create
