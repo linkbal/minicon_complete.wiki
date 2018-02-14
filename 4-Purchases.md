@@ -452,11 +452,3 @@ And the following header link when the user is logged in, before every others:
 Great! Now, it should be better for the user to navigate through our website.
 
 With this change, let's consider the base website complete. Sure, there are a lot improvements that can be made, but we are going to hand this goal to you!
-
-
-
-## Responsive Header Links
-## Behavior When Deleting Events with Purchases
-## Ticket Quantity Selection and Total Price Refresh
-## Order Cancellation
-## Review Validations - Example: Validate if Ticket is Sold Out
