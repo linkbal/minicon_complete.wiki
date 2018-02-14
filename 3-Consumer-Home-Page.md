@@ -142,6 +142,19 @@ Then, let's move the ```events.scss``` file from ```app/assets/stylesheets``` to
 .ticket-price {
   font-size: 20px;
 }
+
+.search-card {
+  margin-top: 4rem;
+}
+
+.search-card h4 {
+  background-color: #C5E2E8;
+}
+
+.search-card input {
+  margin-top: 2rem;
+  height: 36px;
+}
 ```
 
 Now, replace the content of the ```app/views/layouts/application.html.erb```:
@@ -242,12 +255,15 @@ And replace the content of the ```app/views/events/index.html.erb``` file by:
     <card class="categories-card">
       <h4>Categories</h4>
       <ul>
-        <li>
-          <a>KONKATSU</a>
-          <a>KOIKATSU</a>
-          <a>GOURMET</a>
-        </li>
+        <li><a>KONKATSU</a></li>
+        <li><a>KOIKATSU</a></li>  
+        <li><a>GOURMET</a></li>
       </ul>
+    </card>
+    <card class="search-card">
+      <h4>Search</h4>
+      <input class="u-full-width" type="text">
+      <a class='button button-primary u-full-width'>Search</a>
     </card>
   </sidebar>
 </div>
@@ -289,12 +305,15 @@ Then, edit the app/views/events/index.html.erb file, resulting in the following 
     <card class="categories-card">
       <h4>Categories</h4>
       <ul>
-        <li>
-          <a>KONKATSU</a>
-          <a>KOIKATSU</a>
-          <a>GOURMET</a>
-        </li>
+        <li><a>KONKATSU</a></li>
+        <li><a>KOIKATSU</a></li>  
+        <li><a>GOURMET</a></li>
       </ul>
+    </card>
+    <card class="search-card">
+      <h4>Search</h4>
+      <input class="u-full-width" type="text">
+      <a class='button button-primary u-full-width'>Search</a>
     </card>
   </sidebar>
 </div>
