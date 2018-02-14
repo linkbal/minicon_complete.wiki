@@ -936,10 +936,3 @@ end
 ```
 
 Let's consider the validation finished for our Event model. You can read more about data validation at [http://guides.rubyonrails.org/active_record_validations.html](http://guides.rubyonrails.org/active_record_validations.html) to learn more.
-
-
-
-## Event Category Selection
-## Better Date Selection
-## Behavior When Deleting Event Categories with Events
-## More Content in the Sidebar
