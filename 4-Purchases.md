@@ -58,13 +58,14 @@ Then, add the following lines to ```app/assets/stylesheets/consumer/main.css```:
 
 ```
 #header-links {
-  text-align: right;
+  text-align: center;
 }
 
 .header-link {
   display: inline-block;
   margin-top: 10px;
-  margin-right: 2rem;
+  margin-left: 1rem;
+  margin-right: 1rem;
   text-align: center;
 }
 
@@ -81,6 +82,12 @@ Then, add the following lines to ```app/assets/stylesheets/consumer/main.css```:
   margin-top: 0;
   font-size: 1rem;
 }
+
+@media (min-width: 550px) {
+  #header-links {
+    text-align: right;
+  }
+}
 ```
 
 And edit ```app/views/layouts/application.html.erb```. Change:
@@ -96,12 +103,12 @@ And edit ```app/views/layouts/application.html.erb```. Change:
 to:
 
 ```
-<div class="eight columns">
+<div class="four columns">
   <%= link_to root_path do %>
     <%= image_tag 'minicon_logo_56.png', id: 'minicon-logo' %>
   <% end %>
 </div>
-<div id="header-links" class="four columns">
+<div id="header-links" class="eight columns">
   <% if user_signed_in? %>
     <div class="header-link">
       <%= link_to edit_user_registration_path do %>
