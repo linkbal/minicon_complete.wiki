@@ -809,10 +809,12 @@ At this point, we are just missing a way to delete events.
 
 The only action left is the ```destroy``` action. We don't need a view for that action too. So, let's just add the following method to the controller:
 
+```
 def destroy
   @event.destroy
   redirect_to admin_events_url, notice: 'Event was successfully destroyed.'
 end
+```
 
 And add the action to the before_action:
 
