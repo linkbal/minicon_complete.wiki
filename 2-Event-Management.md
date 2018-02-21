@@ -678,7 +678,7 @@ Anything we place in the ```flash``` hash will be exposed to the very next actio
 
 ## Edit page
 
-Now, it's time to edit the ```edit``` view for our events. But first, we are going to create the appropriate action in the controller:
+Now, it's time to edit the ```edit``` view for our events. But first, we are going to edit the appropriate action in the controller:
 
 ```
 def edit
@@ -711,7 +711,7 @@ Lastly, we can remove the following line from the ```show``` and ```edit``` meth
 
 ### View
 
-Now we are going to create the view file for the edit action: ```app/views/admin/events/edit.html.erb```
+Now we are going to edit the view file for the ```edit``` action: ```app/views/admin/events/edit.html.erb```
 
 In this view, we are going to have a form the same way we have in the ```new``` action. How do these forms differ? They don't, they are exactly the same. So, to avoid repetition, we are going to use partial templates.
 
