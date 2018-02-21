@@ -527,7 +527,7 @@ First, we are going to use a Rails form helper to create the form by replacing t
 <% end %>
 ```
 
-Next, we are going to keep using Rails form helpers to create our inputs by replacing the <label> and <input> tags by code like the below:
+Next, we are going to keep using Rails form helpers to create our inputs by replacing the ```<label>``` and ```<input>``` tags by code like the below:
 
 ```
 <%= form.label :title %>
