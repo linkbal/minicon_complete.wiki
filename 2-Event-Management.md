@@ -138,8 +138,6 @@ $ rails db:migrate
 
 If there were no errors, our ```events``` table should be created in the database. How can we know?
 
-## Quick Demonstration of the DB Console
-
 ## Rails Console
 
 The Rails console allows us to type Ruby code into a command line interface and get its output immediately. One obvious use is to test small pieces of code. Because it loads all the models in our application, we are going to use it to create a couple of events using the table/model we just created.
