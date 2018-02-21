@@ -376,7 +376,7 @@ layout 'admin'
 
 Good! We can now view the list of events we created. Now, let's create a page to view the details of a specific event.
 
-First, we are going to edit the controller to create the data to provide to the view. Create the following method:
+First, we are going to edit the controller to create the data to provide to the view. Edit the ```show``` method as shown below:
 
 ```
 def show
@@ -386,7 +386,7 @@ end
 
 The ```params``` variable contains the attributes passed as parameters in the request.
 
-Next, we should create a new view:
+Next, we should edit the ```show``` view:
 
 /app/views/admin/events/show.html.erb
 
@@ -465,7 +465,7 @@ We just have to replace the static values by the attributes in the ```@event``` 
 
 ## New Page
 
-The next step is to create the form to create new events. As always, we are going to edit our controller and add the following method:
+The next step is to create the form to create new events. As always, we are going to edit our controller and edit the following method:
 
 ```
 def new
@@ -473,7 +473,7 @@ def new
 end
 ```
 
-Then, we are going to create the view ```app/views/admin/events/new.html.erb``` and start with the following content:
+Then, we are going to edit the view ```app/views/admin/events/new.html.erb``` and start with the following content:
 
 ```
 <h1>New Event</h1>
@@ -678,7 +678,7 @@ Anything we place in the ```flash``` hash will be exposed to the very next actio
 
 ## Edit page
 
-Now, it's time to create the edit page for our events. But first, we are going to create the appropriate action in the controller:
+Now, it's time to edit the ```edit``` view for our events. But first, we are going to create the appropriate action in the controller:
 
 ```
 def edit
@@ -889,36 +889,11 @@ Now, let's try creating the event again.
 
 Nice! This time, the interface informed us that the event could not be created. But we can do better and inform the user what exactly is wrong about the data that is being provided. To do so, we are going to edit our views.
 
-But actually, we already have this in our application. The event categories management form already shows that information and the implementation is almost identical. It seems like a good moment to create another partial.
-
-So, let's create a shared folder at ```/app/views/admin/```. Then, add a file called ```_form_errors.html.erb``` with the following content:
-
-```
-<% if entity.errors.any? %>
-  <div id="error-explanation">
-    <div class="message message-alert">
-      The form contains <%= pluralize(entity.errors.count, "error") %>:
-    </div>
-    <ul>
-    <% entity.errors.full_messages.each do |message| %>
-      <li><%= message %></li>
-    <% end %>
-    </ul>
-  </div>
-<% end %>
-```
-
-Then, let's replace this logic from 
+But actually, we already have this in our application. The event categories management form already shows that information because it is using a partial that was created previously to do just that. The partial path is shown below:
 
 /app/views/admin/event_categories/_form.html.erb
 
-and replace with the following line:
-
-```
-<%= render 'admin/shared/form_errors', entity: event_category %>
-```
-
-We also have to add a similar line to the ```app/views/admin/events/_form.html.erb```:
+You can take a look at the implementation later. For now, let's just use it to show errors in our form. To do this, let's edit the partial ```app/views/admin/events/_form.html.erb``` and add the following line to it:
 
 ```
 <%= render 'admin/shared/form_errors', entity: event %>
