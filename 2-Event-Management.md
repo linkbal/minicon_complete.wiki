@@ -5,20 +5,22 @@ In this section, we are going to create pages for event management　from scratc
 First, we are going to create a very basic structure for our work by using the command below: 
 
 ```
-$ rails generate controller Admin/Events index
+$ rails generate controller Admin/Events index show new edit
 ```
 
 or
 
 ```
-$ rails g controller Admin/Events index
+$ rails g controller Admin/Events index show new edit
 ```
 
-We can see that, this time, the ```generate``` command created much less files. We will first focus our attention in the controller class and the view folder created with the command above.
+We can see that, this time, the ```generate``` command created much less files. The most important items created by the ```generate controller``` command are the controller and views. It also edits the ```config/routes.rb``` file.
+
+We will first focus our attention in the controller class and the view folder created with the command above.
 
 ## Set Up the Routes
 
-But before starting the server to see the results, let's edit the ```config/routes.rb``` file as the generator does the wrong thing and adds a new ```namespace``` entry to the file:
+But before starting the server to see the results, let's edit the ```config/routes.rb``` file as the generator does the wrong thing and adds several ```namespace``` entries to the file, such as:
 
 ```
 namespace :admin do
@@ -26,10 +28,13 @@ namespace :admin do
 end
 ```
 
-Remove the namespace nesting and transfer the line
+Remove the lines added by the generator and add the following code:
 
 ```
 get 'events/index'
+get 'events/show'
+get 'events/new'
+get 'events/edit'
 ```
 
 inside the existing ```namespace```.
@@ -48,9 +53,17 @@ Now, let's make the URL ```/events``` point to the ```index``` action. To do thi
 get 'events', to: 'events#index'
 ```
 
+We can also access the other pages created by the generator:
+
+```
+/admin/events/show
+/admin/events/new
+/admin/events/edit
+```
+
 ## Resourceful Route
 
-In the test above, we added an entry in the ```routes.rb``` file to handle ```GET``` requests against the ```/events``` URL. We are going to keep creating actions in the Events controllers to do things like creating new events or updating existing ones. As we progress, we could write a new entry for each action we implement in the Events controller, but such actions are so common and frequently implemented that we have a way to declare all routes at once.
+In the test above, the generator added four entries in the ```routes.rb``` file to handle ```GET``` requests against the ```/admin/events``` path. We are going to keep editing/creating actions in the Events controllers to do things like creating new events or updating existing ones. As we progress, we could write a new route for each action we implement in the Events controller, but such actions are so common and frequently implemented that we have a way to declare all routes at once.
 
 It is done through a resourceful route and we have already seen it when creating the Event Categories pages. So, adding the line below
 
