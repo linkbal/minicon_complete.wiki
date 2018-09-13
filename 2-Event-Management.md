@@ -125,7 +125,7 @@ Typically, a relational database requires a server to be running, but SQLite doe
 We already have an ```event_categories``` table in our database and we are now going to create a new table called ```events```. We could execute this step by writing SQL code, but we don't need to do it with Rails. Let's create our Event model and, next, its corresponding table in the database.
 
 ```
-$ rails generate model Event title:string location:string start_at:datetime ticket_price:integer ticket_quantity:integer event_category_id:integer
+$ rails generate model Event event_category:references title:string location:string start_at:datetime ticket_price:integer ticket_quantity:integer
 ```
 
 At this point, Rails still didn't create an ```events``` table for us, but it created a migration file. Please, take a look into the contents of the folder ```db/migrate```. The file created at this folder contains the specification of the new table we are about to create. We won't do it now, but we could also edit its contents before applying the migration.
@@ -216,16 +216,16 @@ At this point, we have event categories and events. They are related to each oth
 
 In Rails, we can specify associations in our model classes. And it provides a very simple and natural way to access the data of associated entities.
 
-Add the line below to the ```app/models/event_category.rb```:
-
-```
-  has_many :events
-```
-
-And the following line to the ```app/models/event.rb```:
+If we take a look at the ```app/models/event.rb``` file, we are going to see that Rails already added the necessary association:
 
 ```
 belongs_to :event_category
+```
+
+That's because we used ```event_category:references``` in our model generation command. But it didn't change the EventCategory model, so add the line below to the ```app/models/event_category.rb```:
+
+```
+  has_many :events
 ```
 
 Let's test the associations we just defined in the Rails console.
