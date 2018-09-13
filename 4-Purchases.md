@@ -41,7 +41,7 @@ We should now be able to create a new user account and log in with the following
 
 It is nice to be able to create new accounts and log in to our application, but the need to type the URL manually is far from user friendly. So, the next step will be to add some links to allow the users to create accounts, log in and log out.
 
-Let's use Font Awesome to make these links more appealing. Go to the link [https://fontawesome.com/get-started/web-fonts-with-css](https://fontawesome.com/get-started/web-fonts-with-css), copy the link of Font Awesome Free CDN and paste it into your ```app/views/layouts/application.html.erb```. The version may have been updated, but the head will look like below:
+Let's use Font Awesome to make these links more appealing. Go to the link [https://fontawesome.com/how-to-use/on-the-web/setup/getting-started?using=web-fonts-with-css](https://fontawesome.com/how-to-use/on-the-web/setup/getting-started?using=web-fonts-with-css), copy the link of Font Awesome Free CDN and paste it into your ```app/views/layouts/application.html.erb```. The version may have been updated, but the head will look like below:
 
 ```
 <head>
