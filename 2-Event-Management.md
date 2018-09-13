@@ -14,7 +14,7 @@ or
 $ rails g controller Admin/Events index show new edit
 ```
 
-We can see that, this time, the ```generate``` command created much less files. The most important items created by the ```generate controller``` command are the controller and views. It also edits the ```config/routes.rb``` file.
+The most important items created by the ```generate controller``` command are the controller and views. It also edits the ```config/routes.rb``` file.
 
 We will first focus our attention in the controller class and the view folder created with the command above.
 
